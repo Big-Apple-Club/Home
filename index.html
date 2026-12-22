@@ -35,9 +35,19 @@
     (function (root) {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       root.classList.add('live');
-      try { if (sessionStorage.getItem('bac-intro')) return; } catch (e) {}
+      // Every visit starts with the intro. Two arrivals are no visit: the link on our own error page,
+      // and a tab the browser had put to sleep. The back button may restore the finished page as it was.
+      var nav = performance.getEntriesByType('navigation')[0];
+      var inside = document.referrer.indexOf(location.origin + '/') === 0;
+      if (document.wasDiscarded || (inside && nav && nav.type === 'navigate')) return;
       root.classList.add('intro');
     })(document.documentElement);
+    // The intro starts from black, so it takes no transition from the page before.
+    addEventListener('pagereveal', function (e) {
+      if (!e.viewTransition || !document.documentElement.classList.contains('intro')) return;
+      e.viewTransition.ready.catch(function () {});
+      e.viewTransition.skipTransition();
+    });
   </script>
   <script src="/assets/js/gsap.min.js" defer></script>
   <script src="/assets/js/script.js" defer></script>

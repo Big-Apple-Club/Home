@@ -359,13 +359,15 @@
     beam.at = -0.35;
     beam.speed = 1.15;
 
+    // The script is here, so the CSS failsafe can rest. In a background tab it would fire too early.
+    gsap.set([logo, ...back], { animation: 'none' });
+
     const done = () => {
       introRunning = false;
       root.classList.remove('intro');
-      gsap.set(logo, { clearProps: '--draw,--on' });
-      gsap.set(back, { clearProps: '--uncover' });
+      gsap.set(logo, { clearProps: '--draw,--on,animation' });
+      gsap.set(back, { clearProps: '--uncover,animation' });
       stale = true;
-      try { sessionStorage.setItem('bac-intro', '1'); } catch (e) { /* private mode */ }
       ['pointerdown', 'keydown'].forEach((t) => removeEventListener(t, skip));
     };
 
