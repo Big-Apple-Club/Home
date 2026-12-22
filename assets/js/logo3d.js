@@ -150,11 +150,16 @@ window.solidLogo = (paths, box) => {
       vec3 rim = mix(base * .8, uTone, clamp(gleam * .55 + lit * .5, 0., 1.));
       color = mix(side, rim, edge * mix(1., .72, deep)) * mix(1., .25, deep);
       glass = edge * (gleam * .5 + lit * .35) * mix(1., .25, deep);
+      // Seen almost edge-on a side is thinner than a pixel. It fades in instead of flickering.
+      float facing = smoothstep(.001, .04, vSeen);
+      color *= facing;
+      glass *= facing;
       cover = 0.;
     }
     color *= mix(.42, 1., smoothstep(-900., 60., vZ));
     oColor = vec4(color, cover);
-    oGlass = vec4(glass);
+    // Red: how much glass light leaves here. Green: how much light the sides already give.
+    oGlass = vec4(glass, cover > .5 ? 0. : max(color.r, max(color.g, color.b)), 0., 1.);
   }`;
 
   const GLASS_VERTEX = `#version 300 es
@@ -173,8 +178,8 @@ window.solidLogo = (paths, box) => {
     f = screen(f, ghost(-1., vec3(.4157, .3608, 1.)));
     f = screen(f, ghost(.5, vec3(1., .651, .251)));
     f = screen(f, ghost(-.5, vec3(.2471, .8157, 1.)));
-    // Beside the line the colours fill what it leaves open, on the sides they add to the gleam.
-    vec3 c = line.rgb + f * (1. - line.a) * (1. - line.rgb * max(0., 1. - 3. * line.a));
+    // The colours only fill what the line and the sides leave open, so no pixel outshines the line.
+    vec3 c = line.rgb + f * max(0., 1. - line.a - texture(uGlass, uv).g);
     o = vec4(c, max(c.r, max(c.g, c.b)));
   }`;
 
