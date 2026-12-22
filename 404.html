@@ -27,90 +27,92 @@
 <body>
   <main class="card">
     <div class="front">
-      <svg class="logo" viewBox="160 214 1680 380" role="img" aria-label="BAC" data-lit>
-        <defs>
-          <linearGradient id="mark-beam" gradientUnits="userSpaceOnUse" spreadMethod="repeat" data-beam>
-            <stop offset=".2" stop-color="#fff" stop-opacity="0" />
-            <stop offset=".5" stop-color="#fff" />
-            <stop offset=".8" stop-color="#fff" stop-opacity="0" />
-          </linearGradient>
-          <radialGradient id="mark-lamp" gradientUnits="userSpaceOnUse" data-lamp>
-            <stop offset="0" stop-color="#fff" />
-            <stop offset=".35" stop-color="#fff" stop-opacity=".62" />
-            <stop offset="1" stop-color="#fff" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="lamp-red" href="#mark-lamp">
-            <stop offset="0" stop-color="#ff4636" />
-            <stop offset=".4" stop-color="#ff4636" stop-opacity=".85" />
-            <stop offset="1" stop-color="#ff4636" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="beam-red" href="#mark-beam">
-            <stop offset=".2" stop-color="#ff4636" stop-opacity="0" />
-            <stop offset=".5" stop-color="#ff4636" />
-            <stop offset=".8" stop-color="#ff4636" stop-opacity="0" />
-          </linearGradient>
-          <radialGradient id="lamp-amber" href="#mark-lamp">
-            <stop offset="0" stop-color="#ffa640" />
-            <stop offset=".4" stop-color="#ffa640" stop-opacity=".85" />
-            <stop offset="1" stop-color="#ffa640" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="beam-amber" href="#mark-beam">
-            <stop offset=".2" stop-color="#ffa640" stop-opacity="0" />
-            <stop offset=".5" stop-color="#ffa640" />
-            <stop offset=".8" stop-color="#ffa640" stop-opacity="0" />
-          </linearGradient>
-          <radialGradient id="lamp-cyan" href="#mark-lamp">
-            <stop offset="0" stop-color="#3fd0ff" />
-            <stop offset=".4" stop-color="#3fd0ff" stop-opacity=".85" />
-            <stop offset="1" stop-color="#3fd0ff" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="beam-cyan" href="#mark-beam">
-            <stop offset=".2" stop-color="#3fd0ff" stop-opacity="0" />
-            <stop offset=".5" stop-color="#3fd0ff" />
-            <stop offset=".8" stop-color="#3fd0ff" stop-opacity="0" />
-          </linearGradient>
-          <radialGradient id="lamp-violet" href="#mark-lamp">
-            <stop offset="0" stop-color="#6a5cff" />
-            <stop offset=".4" stop-color="#6a5cff" stop-opacity=".85" />
-            <stop offset="1" stop-color="#6a5cff" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="beam-violet" href="#mark-beam">
-            <stop offset=".2" stop-color="#6a5cff" stop-opacity="0" />
-            <stop offset=".5" stop-color="#6a5cff" />
-            <stop offset=".8" stop-color="#6a5cff" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <g class="line prism">
-          <g data-split="1">
-            <use href="#mark" stroke="url(#beam-red)" />
-            <use href="#mark" stroke="url(#lamp-red)" />
+      <div class="mark">
+        <svg class="logo" viewBox="160 214 1680 380" role="img" aria-label="BAC" data-lit>
+          <defs>
+            <linearGradient id="mark-beam" gradientUnits="userSpaceOnUse" spreadMethod="repeat" data-beam>
+              <stop offset=".2" stop-color="#fff" stop-opacity="0" />
+              <stop offset=".5" stop-color="#fff" />
+              <stop offset=".8" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="mark-lamp" gradientUnits="userSpaceOnUse" data-lamp>
+              <stop offset="0" stop-color="#fff" />
+              <stop offset=".35" stop-color="#fff" stop-opacity=".62" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="lamp-red" href="#mark-lamp">
+              <stop offset="0" stop-color="#ff4636" />
+              <stop offset=".4" stop-color="#ff4636" stop-opacity=".85" />
+              <stop offset="1" stop-color="#ff4636" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="beam-red" href="#mark-beam">
+              <stop offset=".2" stop-color="#ff4636" stop-opacity="0" />
+              <stop offset=".5" stop-color="#ff4636" />
+              <stop offset=".8" stop-color="#ff4636" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="lamp-amber" href="#mark-lamp">
+              <stop offset="0" stop-color="#ffa640" />
+              <stop offset=".4" stop-color="#ffa640" stop-opacity=".85" />
+              <stop offset="1" stop-color="#ffa640" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="beam-amber" href="#mark-beam">
+              <stop offset=".2" stop-color="#ffa640" stop-opacity="0" />
+              <stop offset=".5" stop-color="#ffa640" />
+              <stop offset=".8" stop-color="#ffa640" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="lamp-cyan" href="#mark-lamp">
+              <stop offset="0" stop-color="#3fd0ff" />
+              <stop offset=".4" stop-color="#3fd0ff" stop-opacity=".85" />
+              <stop offset="1" stop-color="#3fd0ff" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="beam-cyan" href="#mark-beam">
+              <stop offset=".2" stop-color="#3fd0ff" stop-opacity="0" />
+              <stop offset=".5" stop-color="#3fd0ff" />
+              <stop offset=".8" stop-color="#3fd0ff" stop-opacity="0" />
+            </linearGradient>
+            <radialGradient id="lamp-violet" href="#mark-lamp">
+              <stop offset="0" stop-color="#6a5cff" />
+              <stop offset=".4" stop-color="#6a5cff" stop-opacity=".85" />
+              <stop offset="1" stop-color="#6a5cff" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="beam-violet" href="#mark-beam">
+              <stop offset=".2" stop-color="#6a5cff" stop-opacity="0" />
+              <stop offset=".5" stop-color="#6a5cff" />
+              <stop offset=".8" stop-color="#6a5cff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g class="line prism">
+            <g data-split="1">
+              <use href="#mark" stroke="url(#beam-red)" />
+              <use href="#mark" stroke="url(#lamp-red)" />
+            </g>
+            <g data-split="-1">
+              <use href="#mark" stroke="url(#beam-violet)" />
+              <use href="#mark" stroke="url(#lamp-violet)" />
+            </g>
+            <g data-split="0.5">
+              <use href="#mark" stroke="url(#beam-amber)" />
+              <use href="#mark" stroke="url(#lamp-amber)" />
+            </g>
+            <g data-split="-0.5">
+              <use href="#mark" stroke="url(#beam-cyan)" />
+              <use href="#mark" stroke="url(#lamp-cyan)" />
+            </g>
           </g>
-          <g data-split="-1">
-            <use href="#mark" stroke="url(#beam-violet)" />
-            <use href="#mark" stroke="url(#lamp-violet)" />
+          <g class="line line-base">
+            <g id="mark">
+              <path pathLength="1" d="M175 229H522C585 229 626 275 626 328C626 355 615 376 595 393C625 410 641 441 641 480C641 535 600 579 535 579H175Z" />
+              <path pathLength="1" d="M290 326H509Q519 326 519 336V352Q519 362 509 362H290Q282 362 282 354V334Q282 326 290 326Z" />
+              <path pathLength="1" d="M290 445H519Q533 445 533 459V468Q533 482 519 482H290Q282 482 282 474V453Q282 445 290 445Z" />
+              <path pathLength="1" d="M951 229H1054L1272 579H1147L1108 516H894L855 579H731Z" />
+              <path pathLength="1" d="M1001 338L1056 429H946Z" />
+              <path pathLength="1" d="M1819 229H1475C1415 229 1370 274 1370 334V474C1370 534 1415 579 1475 579H1823V482H1494Q1478 482 1478 466V342Q1478 326 1494 326H1819Z" />
+            </g>
           </g>
-          <g data-split="0.5">
-            <use href="#mark" stroke="url(#beam-amber)" />
-            <use href="#mark" stroke="url(#lamp-amber)" />
-          </g>
-          <g data-split="-0.5">
-            <use href="#mark" stroke="url(#beam-cyan)" />
-            <use href="#mark" stroke="url(#lamp-cyan)" />
-          </g>
-        </g>
-        <g class="line line-base">
-          <g id="mark">
-            <path pathLength="1" d="M175 229H522C585 229 626 275 626 328C626 355 615 376 595 393C625 410 641 441 641 480C641 535 600 579 535 579H175Z" />
-            <path pathLength="1" d="M290 326H509Q519 326 519 336V352Q519 362 509 362H290Q282 362 282 354V334Q282 326 290 326Z" />
-            <path pathLength="1" d="M290 445H519Q533 445 533 459V468Q533 482 519 482H290Q282 482 282 474V453Q282 445 290 445Z" />
-            <path pathLength="1" d="M951 229H1054L1272 579H1147L1108 516H894L855 579H731Z" />
-            <path pathLength="1" d="M1001 338L1056 429H946Z" />
-            <path pathLength="1" d="M1819 229H1475C1415 229 1370 274 1370 334V474C1370 534 1415 579 1475 579H1823V482H1494Q1478 482 1478 466V342Q1478 326 1494 326H1819Z" />
-          </g>
-        </g>
-        <use href="#mark" class="line line-beam" stroke="url(#mark-beam)" />
-        <use href="#mark" class="line line-lamp" stroke="url(#mark-lamp)" />
-      </svg>
+          <use href="#mark" class="line line-beam" stroke="url(#mark-beam)" />
+          <use href="#mark" class="line line-lamp" stroke="url(#mark-lamp)" />
+        </svg>
+      </div>
     </div>
 
     <div class="back">

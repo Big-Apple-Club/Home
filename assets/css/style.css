@@ -59,11 +59,23 @@ body {
   padding-block: 3rem 2rem;
 }
 
+.mark { position: relative; width: var(--logo); }
+
 .logo {
   display: block;
-  width: var(--logo);
+  width: 100%;
   height: auto;
 }
+
+/* The solid logo lies over the drawn one. It is larger, so no pose gets cut off, and takes no space. */
+.solid {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* Hidden, not gone: the drawn logo still carries the name for screen readers. */
+.floating .logo { opacity: 0; }
 
 .back {
   display: grid;
@@ -247,7 +259,7 @@ body {
   @view-transition { navigation: auto; }
 }
 
-.logo { view-transition-name: logo; }
+.mark { view-transition-name: logo; }
 .orchard { view-transition-name: orchard; }
 .back { view-transition-name: back; }
 ::view-transition-group(*) { animation-duration: .7s; animation-timing-function: var(--glide); }

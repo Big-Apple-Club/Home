@@ -91,6 +91,7 @@
       + Math.cos(lat) * Math.cos(declination) * Math.cos(sidereal - ascension)) / rad;
   }
 
+  const light = [1, 1, 1]; // the same tone for the solid logo, 0 to 1
   function tone() {
     const height = sunHeight(Date.now());
     let i = TONES.findIndex(([h]) => height < h);
@@ -98,12 +99,15 @@
     const [h0, a] = TONES[Math.max(i - 1, 0)];
     const [h1, b] = TONES[Math.min(i, TONES.length - 1)];
     const t = h1 === h0 ? 0 : (height - h0) / (h1 - h0);
-    root.style.setProperty('--light', `rgb(${a.map((v, c) => Math.round(v + (b[c] - v) * t)).join(' ')})`);
+    const rgb = a.map((v, c) => Math.round(v + (b[c] - v) * t));
+    root.style.setProperty('--light', `rgb(${rgb.join(' ')})`);
+    rgb.forEach((v, c) => { light[c] = v / 255; });
   }
   tone();
   setInterval(tone, 60000);
 
   const logo = document.querySelector('.logo');
+  const mark = logo.closest('.mark') || logo;
   const apples = document.querySelector('.apples');
   const beam = { at: 0.18, speed: CRUISE }; // position in screen widths
   const lamp = { x: innerWidth / 2, y: innerHeight * 0.3 };
@@ -116,6 +120,7 @@
   const prism = [...document.querySelectorAll('[data-split]')].map((el) => ({ el, k: +el.dataset.split }));
   const split = { x: DIR.x, y: DIR.y };
   const speed = { x: 0, y: 0 };
+  const solid = { logo: null, on: false, shown: false, stale: true, age: 0, house: 0 };
 
   const surfaces = [logo, apples].map((svg) => ({
     svg,
@@ -139,10 +144,18 @@
     const by = vh * 0.4;
 
     surfaces.forEach((s) => {
-      if (stale || !s.rect) s.rect = s.svg.getBoundingClientRect();
+      if (stale || !s.rect) {
+        s.rect = s.svg.getBoundingClientRect();
+        solid.stale = true;
+      }
       const k = s.box.width / s.rect.width;
       const px = (x) => (x - s.rect.left) * k + s.box.x;
       const py = (y) => (y - s.rect.top) * k + s.box.y;
+      if (s.svg === logo && solid.on) { // the solid logo takes over, same light
+        solid.beam = [px(bx), py(by), period * k];
+        solid.lamp = [px(lamp.x), py(lamp.y), radius * k];
+        if (solid.shown) return;
+      }
       set(s.beam, {
         x1: px(bx - DIR.x * half), y1: py(by - DIR.y * half),
         x2: px(bx + DIR.x * half), y2: py(by + DIR.y * half),
@@ -165,6 +178,8 @@
     // Thin lines get a thinner fringe, otherwise phones turn neon.
     const k = box.width / rect.width;
     const unit = k * Math.min(1, 11 / k / 4.4);
+    if (solid.on) solid.split = { x: split.x * unit, y: split.y * unit };
+    if (solid.shown) return;
     prism.forEach((p) => {
       p.el.setAttribute('transform', `translate(${(split.x * p.k * unit).toFixed(2)} ${(split.y * p.k * unit).toFixed(2)})`);
     });
@@ -173,7 +188,7 @@
   // Created on first use, so the setters never compete with the intro for x and y.
   let drift = null;
   function lean(dx, dy) {
-    drift ||= [logo, apples].map((el) => ({
+    drift ||= [mark, apples].map((el) => ({
       x: gsap.quickTo(el, 'x', { duration: 1.6, ease: 'power3.out' }),
       y: gsap.quickTo(el, 'y', { duration: 1.6, ease: 'power3.out' }),
     }));
@@ -184,7 +199,79 @@
 
   let introRunning = root.classList.contains('intro');
 
+  /* The solid logo. The SVG is there first and draws the intro. Once the graphics chip is ready,
+     the same logo takes over as a solid, seen from the front, and only then starts to float.
+     Without WebGL, or if anything fails, the SVG simply stays. */
+  const FLOAT = { yaw: 14, pitch: 4, loop: 10, handYaw: 13, handPitch: 7 }; // degrees and seconds
+  const hand = { x: 0, y: 0 };
+
+  function loadSolid() {
+    if (mark === logo || !window.WebGL2RenderingContext || matchMedia('(forced-colors: active)').matches) return;
+    const script = document.createElement('script');
+    script.src = '/assets/js/logo3d.js';
+    script.onload = () => {
+      try {
+        const shape = [...logo.querySelectorAll('#mark path')].map((p) => p.getAttribute('d'));
+        solid.logo = window.solidLogo(shape, logo.viewBox.baseVal);
+      } catch (e) { solid.logo = null; }
+      if (!solid.logo) return;
+      const { canvas } = solid.logo;
+      canvas.className = 'solid';
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.addEventListener('webglcontextlost', dropSolid);
+      gsap.ticker.add(awaitSolid);
+    };
+    document.head.append(script);
+  }
+
+  function awaitSolid() {
+    if (introRunning) return;
+    try {
+      if (!solid.logo.ready()) return;
+    } catch (e) { dropSolid(); return; }
+    gsap.ticker.remove(awaitSolid);
+    solid.on = true;
+    solid.stale = true;
+  }
+
+  function dropSolid() {
+    gsap.ticker.remove(awaitSolid);
+    if (solid.logo) solid.logo.canvas.remove();
+    Object.assign(solid, { on: false, shown: false, logo: null });
+    root.classList.remove('floating');
+    stale = true;
+  }
+
+  function float(seconds) {
+    if (solid.shown) solid.age += seconds;
+    const awake = gsap.parseEase('sine.inOut')(gsap.utils.clamp(0, 1, solid.age / 2.4));
+    const turn = (2 * Math.PI * solid.age) / FLOAT.loop;
+    const ease = 1 - Math.exp(-seconds * 3.2);
+    hand.x += ((pointer.active ? (pointer.x / innerWidth) * 2 - 1 : tilt.x) - hand.x) * ease;
+    hand.y += ((pointer.active ? (pointer.y / innerHeight) * 2 - 1 : tilt.y) - hand.y) * ease;
+    const lit = root.classList.contains('house') ? 1 : 0;
+    solid.house += (lit - solid.house) * (1 - Math.exp(-seconds * (lit ? 9 : 4.5)));
+    try {
+      if (solid.stale) {
+        const { rect } = surfaces[0];
+        solid.logo.fit(rect.left, rect.top, rect.width);
+        solid.stale = false;
+      }
+      solid.logo.draw({
+        yaw: awake * (FLOAT.yaw * Math.sin(turn) + FLOAT.handYaw * hand.x) * Math.PI / 180,
+        pitch: awake * (FLOAT.pitch * Math.sin(2 * turn) + FLOAT.handPitch * hand.y) * Math.PI / 180,
+        beam: solid.beam, lamp: solid.lamp, split: solid.split, dir: DIR, tone: light, house: solid.house,
+      });
+    } catch (e) { dropSolid(); return; }
+    if (solid.shown) return;
+    // Both logos match, so they trade places within one frame. A crossfade would double the light.
+    mark.append(solid.logo.canvas);
+    solid.shown = true;
+    root.classList.add('floating');
+  }
+
   function tick(time, delta) {
+    if (document.hidden) return; // nobody watching, nothing to light
     // At rest the lamp wanders. A tilted phone moves it like foil under a street lamp.
     const roam = tilt.active ? 0.5 : 1;
     const tx = pointer.active ? pointer.x
@@ -202,6 +289,7 @@
     beam.at += (delta / 1000) * beam.speed;
     if (introRunning) stale = true;
     paint();
+    if (solid.on) float(delta / 1000);
   }
 
   addEventListener('pointermove', (e) => {
@@ -296,4 +384,7 @@
 
   gsap.ticker.add(tick);
   if (introRunning) playIntro();
+  // The page comes first.
+  if (document.readyState === 'complete') loadSolid();
+  else addEventListener('load', loadSolid);
 })();
