@@ -1,0 +1,292 @@
+/* Big Apple Club. The business card, in the dark. See DESIGN.md. */
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/assets/fonts/montserrat.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ground: #000;
+  --silver: #d4d4d8;   /* sampled from the card */
+  --shade: #7d7d84;    /* silver without light, logo */
+  --dusk: #606067;     /* silver without light, apples */
+  --quiet: #97979f;    /* the email, one step back */
+  --hush: #3c3c42;     /* its underline */
+  --light: #fff;
+
+  --angle: 119deg;     /* 90 + 29: Manhattan's street grid */
+  --glide: cubic-bezier(.22, .7, .2, 1);
+
+  /* As on the card, number and name share one width. */
+  --lockup: clamp(17rem, min(34vw, 57svh), 38rem);
+  --logo: min(48vw, 84svh);
+  --orchard: min(86vw, 152svh);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--ground);
+  color: var(--silver);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+::selection { background: var(--silver); color: var(--ground); }
+
+/* ---------- Composition ---------- */
+
+.card {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1fr) auto auto;
+  justify-items: center;
+  overflow: clip;
+}
+
+.front {
+  align-self: center;
+  padding-block: 3rem 2rem;
+}
+
+.logo {
+  display: block;
+  width: var(--logo);
+  height: auto;
+}
+
+.back {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-inline: 1.25rem;
+}
+
+.lockup {
+  width: var(--lockup);
+  display: grid;
+  justify-items: center;
+  white-space: nowrap;
+}
+
+.number {
+  font-size: calc(var(--lockup) * .0888);
+  font-weight: 250;
+  line-height: 1;
+  letter-spacing: .172em;
+  margin-right: -.172em;
+  padding-block: .4em .2em;
+}
+
+/* Traced from the card, like the logo. None of the Astron cuts match this line. */
+.name { width: 100%; }
+
+.name svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 17.5;
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.claim { font-size: clamp(1rem, .9rem + .25vw, 1.1875rem); }
+
+.claim { margin-top: clamp(1.75rem, 4.5svh, 3rem); }
+
+.mail { padding: .625rem .5rem; font-size: .8125rem; font-weight: 400; letter-spacing: .02em; }
+
+.wrong {
+  font-size: calc(var(--lockup) * .0888);
+  font-weight: 200;
+  line-height: 1.2;
+  margin-bottom: .75rem;
+}
+
+.orchard {
+  align-self: end;
+  width: var(--orchard);
+  margin-top: clamp(2rem, 7svh, 5rem);
+}
+
+.apples { display: block; width: 100%; height: auto; }
+
+/* Phone: one apple in full width, its neighbours leave the frame. */
+@media (max-width: 40rem) {
+  :root {
+    --lockup: min(80vw, 24rem);
+    --logo: min(80vw, 24rem);
+    --orchard: 190vw;
+  }
+}
+
+/* Tall screens: logo and number stay one group instead of drifting apart. */
+@media (max-aspect-ratio: 4/5) {
+  .front { align-self: end; padding-bottom: clamp(3rem, 16svh, 11rem); }
+}
+
+/* Phone on its side: keep the apples from eating the screen. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  :root { --orchard: min(86vw, 120svh); --logo: min(48vw, 70svh); }
+  .front { padding-block: 1.25rem .75rem; }
+  .orchard { margin-top: 1rem; }
+  .claim { margin-top: .75rem; }
+}
+
+/* Hairline digits break up on standard-density screens. */
+@media (max-resolution: 1.4dppx) {
+  .number, .wrong { font-weight: 300; }
+  .claim { font-weight: 350; }
+}
+
+/* ---------- Light ---------- */
+
+.line {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.logo .line { stroke-width: 11; }
+.apples .line { stroke-width: 15.5; } /* same weight on screen as the logo */
+
+@media (max-width: 40rem) {
+  .apples .line { stroke-width: 13; }
+}
+
+.line-base, .ring { stroke: var(--silver); transition: stroke .9s var(--glide); }
+.line-beam, .line-lamp, .prism { display: none; }
+
+.live .line-beam, .live .line-lamp, .live .prism { display: inline; }
+
+/* The light takes its tone from the sky over Frankfurt, see script.js. */
+[data-beam] stop, [data-lamp] stop { stop-color: var(--light); }
+
+/* Cut glass: the edges of the logo split the light into its colours. */
+.prism g { mix-blend-mode: screen; }
+.live .logo .line-base { stroke: var(--shade); }
+.live .ring { stroke: var(--dusk); }
+
+/* Reaching for the number: the logo lights up, then the line rings, apple by apple. */
+.house .logo .line-base, .house .ring { stroke: var(--light); transition-duration: .45s; }
+.house .ring:nth-of-type(1) { transition-delay: .08s; }
+.house .ring:nth-of-type(2) { transition-delay: .26s; }
+.house .ring:nth-of-type(3) { transition-delay: .44s; }
+
+/* ---------- Links ---------- */
+
+.lockup,
+.mail {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Holding the number saves the contact, so the browser's own menu stays away. */
+.lockup {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.mail span {
+  text-decoration: underline 1px var(--hush);
+  text-underline-offset: .45em;
+}
+
+.number span,
+.mail span {
+  background: linear-gradient(var(--angle), var(--light) 0 40%, var(--shade) 50%, var(--silver) 60%) 100% 0 / 320% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position .9s var(--glide), text-decoration-color .45s var(--glide);
+}
+
+.mail span {
+  background-image: linear-gradient(var(--angle), var(--light) 0 40%, var(--dusk) 50%, var(--quiet) 60%);
+}
+
+@media (hover: hover) {
+  .lockup:hover .number span, .mail:hover span { background-position: 0 0; }
+  .mail:hover span { text-decoration-color: var(--light); }
+}
+
+.lockup:focus-visible .number span, .mail:focus-visible span,
+.lockup:active .number span, .mail:active span { background-position: 0 0; }
+
+.lockup:focus-visible, .mail:focus-visible {
+  outline: 1px solid var(--light);
+  outline-offset: 0;
+}
+
+.lockup:focus-visible { outline-offset: .75rem; }
+
+/* ---------- Between pages ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+.logo { view-transition-name: logo; }
+.orchard { view-transition-name: orchard; }
+.back { view-transition-name: back; }
+::view-transition-group(*) { animation-duration: .7s; animation-timing-function: var(--glide); }
+
+/* One text leaves before the next arrives. */
+::view-transition-old(back) { animation: leave .2s ease-out both; }
+::view-transition-new(back) { animation: arrive .45s .22s ease-out both; }
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; } }
+
+/* ---------- Intro ---------- */
+
+/* The light that crosses the logo uncovers the back of the card. */
+.back, .orchard {
+  -webkit-mask-size: 340% 100%;
+  mask-size: 340% 100%;
+}
+
+.intro .back, .intro .orchard {
+  --sweep: linear-gradient(var(--angle), #000 42%, transparent 58%);
+  -webkit-mask-image: var(--sweep);
+  mask-image: var(--sweep);
+  -webkit-mask-position: var(--uncover, 100%) 0;
+  mask-position: var(--uncover, 100%) 0;
+  animation: failsafe 0s 5s forwards;
+}
+
+.intro #mark path { stroke-dasharray: 1; stroke-dashoffset: var(--draw, 1); }
+.intro .logo { opacity: var(--on, 0); animation: failsafe-logo 0s 5s forwards; }
+
+/* If the script never arrives, the card still does. */
+@keyframes failsafe { to { -webkit-mask-image: none; mask-image: none; } }
+@keyframes failsafe-logo { to { opacity: 1; --draw: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .line-base, .ring, .number span, .mail span { transition-duration: .01ms; }
+}
+
+@media (forced-colors: active) {
+  .line-base, .ring { stroke: CanvasText; }
+  .number span, .mail span { background: none; -webkit-text-fill-color: currentColor; }
+}

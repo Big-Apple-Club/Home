@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Big Apple Club</title>
+  <meta name="description" content="Big Apple Club. A private members club, by invitation only. We know who’s calling." />
+  <link rel="canonical" href="https://www.big-apple-club.com/" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Big Apple Club" />
+  <meta property="og:title" content="Big Apple Club" />
+  <meta property="og:description" content="We know who’s calling." />
+  <meta property="og:url" content="https://www.big-apple-club.com/" />
+  <meta property="og:image" content="https://www.big-apple-club.com/assets/images/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The letters BAC as a silver outline on black" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/images/favicon.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+
+  <script>
+    // Decide before first paint whether the intro plays, so nothing flashes.
+    (function (root) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      root.classList.add('live');
+      try { if (sessionStorage.getItem('bac-intro')) return; } catch (e) {}
+      root.classList.add('intro');
+    })(document.documentElement);
+  </script>
+  <script src="/assets/js/gsap.min.js" defer></script>
+  <script src="/assets/js/script.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Big Apple Club",
+    "alternateName": "BAC",
+    "url": "https://www.big-apple-club.com/",
+    "logo": "https://www.big-apple-club.com/assets/images/apple-touch-icon.png",
+    "telephone": "+49 69 20085559",
+    "email": "crew@big-apple-club.com"
+  }
+  </script>
+</head>
+<body>
+  <main class="card">
+    <div class="front">
+      <svg class="logo" viewBox="160 214 1680 380" role="img" aria-label="BAC" data-lit>
+        <defs>
+          <linearGradient id="mark-beam" gradientUnits="userSpaceOnUse" spreadMethod="repeat" data-beam>
+            <stop offset=".2" stop-color="#fff" stop-opacity="0" />
+            <stop offset=".5" stop-color="#fff" />
+            <stop offset=".8" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="mark-lamp" gradientUnits="userSpaceOnUse" data-lamp>
+            <stop offset="0" stop-color="#fff" />
+            <stop offset=".35" stop-color="#fff" stop-opacity=".62" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="lamp-red" href="#mark-lamp">
+            <stop offset="0" stop-color="#ff4636" />
+            <stop offset=".4" stop-color="#ff4636" stop-opacity=".85" />
+            <stop offset="1" stop-color="#ff4636" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="beam-red" href="#mark-beam">
+            <stop offset=".2" stop-color="#ff4636" stop-opacity="0" />
+            <stop offset=".5" stop-color="#ff4636" />
+            <stop offset=".8" stop-color="#ff4636" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="lamp-amber" href="#mark-lamp">
+            <stop offset="0" stop-color="#ffa640" />
+            <stop offset=".4" stop-color="#ffa640" stop-opacity=".85" />
+            <stop offset="1" stop-color="#ffa640" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="beam-amber" href="#mark-beam">
+            <stop offset=".2" stop-color="#ffa640" stop-opacity="0" />
+            <stop offset=".5" stop-color="#ffa640" />
+            <stop offset=".8" stop-color="#ffa640" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="lamp-cyan" href="#mark-lamp">
+            <stop offset="0" stop-color="#3fd0ff" />
+            <stop offset=".4" stop-color="#3fd0ff" stop-opacity=".85" />
+            <stop offset="1" stop-color="#3fd0ff" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="beam-cyan" href="#mark-beam">
+            <stop offset=".2" stop-color="#3fd0ff" stop-opacity="0" />
+            <stop offset=".5" stop-color="#3fd0ff" />
+            <stop offset=".8" stop-color="#3fd0ff" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="lamp-violet" href="#mark-lamp">
+            <stop offset="0" stop-color="#6a5cff" />
+            <stop offset=".4" stop-color="#6a5cff" stop-opacity=".85" />
+            <stop offset="1" stop-color="#6a5cff" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="beam-violet" href="#mark-beam">
+            <stop offset=".2" stop-color="#6a5cff" stop-opacity="0" />
+            <stop offset=".5" stop-color="#6a5cff" />
+            <stop offset=".8" stop-color="#6a5cff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <g class="line prism">
+          <g data-split="1">
+            <use href="#mark" stroke="url(#beam-red)" />
+            <use href="#mark" stroke="url(#lamp-red)" />
+          </g>
+          <g data-split="-1">
+            <use href="#mark" stroke="url(#beam-violet)" />
+            <use href="#mark" stroke="url(#lamp-violet)" />
+          </g>
+          <g data-split="0.5">
+            <use href="#mark" stroke="url(#beam-amber)" />
+            <use href="#mark" stroke="url(#lamp-amber)" />
+          </g>
+          <g data-split="-0.5">
+            <use href="#mark" stroke="url(#beam-cyan)" />
+            <use href="#mark" stroke="url(#lamp-cyan)" />
+          </g>
+        </g>
+        <g class="line line-base">
+          <g id="mark">
+            <path pathLength="1" d="M175 229H522C585 229 626 275 626 328C626 355 615 376 595 393C625 410 641 441 641 480C641 535 600 579 535 579H175Z" />
+            <path pathLength="1" d="M290 326H509Q519 326 519 336V352Q519 362 509 362H290Q282 362 282 354V334Q282 326 290 326Z" />
+            <path pathLength="1" d="M290 445H519Q533 445 533 459V468Q533 482 519 482H290Q282 482 282 474V453Q282 445 290 445Z" />
+            <path pathLength="1" d="M951 229H1054L1272 579H1147L1108 516H894L855 579H731Z" />
+            <path pathLength="1" d="M1001 338L1056 429H946Z" />
+            <path pathLength="1" d="M1819 229H1475C1415 229 1370 274 1370 334V474C1370 534 1415 579 1475 579H1823V482H1494Q1478 482 1478 466V342Q1478 326 1494 326H1819Z" />
+          </g>
+        </g>
+        <use href="#mark" class="line line-beam" stroke="url(#mark-beam)" />
+        <use href="#mark" class="line line-lamp" stroke="url(#mark-lamp)" />
+      </svg>
+    </div>
+
+    <div class="back">
+      <a class="lockup" href="tel:+496920085559" draggable="false" data-house data-contact="/big-apple-club.vcf">
+        <span class="number"><span>+49 69 2008 5559</span></span>
+        <h1 class="name">
+          <span class="spoken">Big Apple Club</span>
+          <svg viewBox="29 39 2773 102" aria-hidden="true">
+            <path d="M38 48H175Q191 48 191 62V74Q191 88 177 90Q191 92 191 106V116Q191 132 175 132H38ZM38 90H177M248 48H388M318 48V132M248 132H388M603 68Q600 48 578 48H463Q441 48 441 70V110Q441 132 463 132H578Q600 132 600 110V90H530M769 141V70Q769 48 791 48H903Q925 48 925 70V141M769 90H925M989 141V48H1127Q1143 48 1143 64V74Q1143 90 1127 90H989M1209 141V48H1348Q1364 48 1364 64V74Q1364 90 1348 90H1209M1430 39V112Q1430 132 1450 132H1592M1815 48H1674Q1652 48 1652 70V110Q1652 132 1674 132H1815M1652 90H1815M2141 48H2002Q1980 48 1980 70V110Q1980 132 2002 132H2141M2200 39V112Q2200 132 2220 132H2361M2419 39V110Q2419 132 2441 132H2550Q2572 132 2572 110V39M2640 48H2777Q2793 48 2793 62V74Q2793 88 2779 90Q2793 92 2793 106V116Q2793 132 2777 132H2640ZM2640 90H2779" />
+          </svg>
+        </h1>
+      </a>
+      <p class="claim" aria-live="polite">We know who’s calling.</p>
+      <a class="mail" href="mailto:crew@big-apple-club.com" data-house><span>crew@big-apple-club.com</span></a>
+    </div>
+
+    <div class="orchard">
+      <svg class="apples" viewBox="26 20 4310 840" aria-hidden="true" data-lit>
+        <defs>
+          <linearGradient id="row-beam" gradientUnits="userSpaceOnUse" spreadMethod="repeat" data-beam>
+            <stop offset=".2" stop-color="#fff" stop-opacity="0" />
+            <stop offset=".5" stop-color="#fff" />
+            <stop offset=".8" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="row-lamp" gradientUnits="userSpaceOnUse" data-lamp>
+            <stop offset="0" stop-color="#fff" />
+            <stop offset=".35" stop-color="#fff" stop-opacity=".62" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+          <path id="row" d="M42 880C41 845 40 815 40 789C40 510 212 333 418 333C556 333 626 372 708 435M648 465C668 460 692 449 712 434C776 370 886 331 986 331C1239 331 1376 560 1376 793C1376 818 1375 845 1374 880M707 435C696 303 729 152 832 37M732 236C756 98 983 26 1158 67C1086 220 926 292 732 236C816 185 944 145 1034 122M1515 880C1514 845 1513 815 1513 789C1513 510 1685 333 1891 333C2029 333 2099 372 2181 435M2121 465C2141 460 2165 449 2185 434C2249 370 2359 331 2459 331C2712 331 2849 560 2849 793C2849 818 2848 845 2847 880M2180 435C2169 303 2202 152 2305 37M2205 236C2229 98 2456 26 2631 67C2559 220 2399 292 2205 236C2289 185 2417 145 2507 122M2988 880C2987 845 2986 815 2986 789C2986 510 3158 333 3364 333C3502 333 3572 372 3654 435M3594 465C3614 460 3638 449 3658 434C3722 370 3832 331 3932 331C4185 331 4322 560 4322 793C4322 818 4321 845 4320 880M3653 435C3642 303 3675 152 3778 37M3678 236C3702 98 3929 26 4104 67C4032 220 3872 292 3678 236C3762 185 3890 145 3980 122" />
+        </defs>
+        <g class="line line-base">
+          <path class="ring" d="M42 880C41 845 40 815 40 789C40 510 212 333 418 333C556 333 626 372 708 435M648 465C668 460 692 449 712 434C776 370 886 331 986 331C1239 331 1376 560 1376 793C1376 818 1375 845 1374 880M707 435C696 303 729 152 832 37M732 236C756 98 983 26 1158 67C1086 220 926 292 732 236C816 185 944 145 1034 122" />
+          <path class="ring" d="M1515 880C1514 845 1513 815 1513 789C1513 510 1685 333 1891 333C2029 333 2099 372 2181 435M2121 465C2141 460 2165 449 2185 434C2249 370 2359 331 2459 331C2712 331 2849 560 2849 793C2849 818 2848 845 2847 880M2180 435C2169 303 2202 152 2305 37M2205 236C2229 98 2456 26 2631 67C2559 220 2399 292 2205 236C2289 185 2417 145 2507 122" />
+          <path class="ring" d="M2988 880C2987 845 2986 815 2986 789C2986 510 3158 333 3364 333C3502 333 3572 372 3654 435M3594 465C3614 460 3638 449 3658 434C3722 370 3832 331 3932 331C4185 331 4322 560 4322 793C4322 818 4321 845 4320 880M3653 435C3642 303 3675 152 3778 37M3678 236C3702 98 3929 26 4104 67C4032 220 3872 292 3678 236C3762 185 3890 145 3980 122" />
+        </g>
+        <use href="#row" class="line line-beam" stroke="url(#row-beam)" />
+        <use href="#row" class="line line-lamp" stroke="url(#row-lamp)" />
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
